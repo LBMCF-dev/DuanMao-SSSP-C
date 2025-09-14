@@ -1,0 +1,10 @@
+C:/Projetos/Information Tech/Tutorials/DunMaoSSSP/benches/CMakeFiles/rome.dir
+C:/Projetos/Information Tech/Tutorials/DunMaoSSSP/benches/CMakeFiles/rome_parallel.dir
+C:/Projetos/Information Tech/Tutorials/DunMaoSSSP/benches/CMakeFiles/livejournal.dir
+C:/Projetos/Information Tech/Tutorials/DunMaoSSSP/benches/CMakeFiles/livejournal_parallel.dir
+C:/Projetos/Information Tech/Tutorials/DunMaoSSSP/benches/CMakeFiles/wiki.dir
+C:/Projetos/Information Tech/Tutorials/DunMaoSSSP/benches/CMakeFiles/wiki_parallel.dir
+C:/Projetos/Information Tech/Tutorials/DunMaoSSSP/benches/CMakeFiles/wiki2.dir
+C:/Projetos/Information Tech/Tutorials/DunMaoSSSP/benches/CMakeFiles/v1_vs_v2.dir
+C:/Projetos/Information Tech/Tutorials/DunMaoSSSP/benches/CMakeFiles/edit_cache.dir
+C:/Projetos/Information Tech/Tutorials/DunMaoSSSP/benches/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,56 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#include "../graph.h"
+#include "../duan_mao.h"
+#include "../tests/graph_loader.h"
+
+#define NUM_PAIRS 5
+#define NUM_RUNS 10
+
+void run_duan_mao_sequential(Graph* graph, size_t* pairs) {
+    DuanMaoSolver* solver = dms_new(graph);
+    for (int i = 0; i < NUM_PAIRS * 2; i += 2) {
+        size_t source = pairs[i];
+        size_t goal = pairs[i + 1];
+        double distance;
+        Vector* path = vector_new(10);
+        dms_solve(solver, source, goal, &distance, path);
+        vector_free(path);
+    }
+    dms_free(solver);
+}
+
+double benchmark_function(void (*func)(Graph*, size_t*), Graph* graph, size_t* pairs) {
+    clock_t start = clock();
+    for (int run = 0; run < NUM_RUNS; run++) {
+        func(graph, pairs);
+    }
+    clock_t end = clock();
+    return (double)(end - start) / CLOCKS_PER_SEC / NUM_RUNS;
+}
+
+int main() {
+    const char* path = "data/soc-LiveJournal1.txt";
+    Graph* graph = read_snap_graph(path);
+    if (!graph) {
+        fprintf(stderr, "LiveJournal dataset not found or failed to load from %s\n", path);
+        return 1;
+    }
+
+    srand(time(NULL));
+    size_t* pairs = malloc(NUM_PAIRS * 2 * sizeof(size_t));
+    for (int i = 0; i < NUM_PAIRS * 2; i++) {
+        pairs[i] = rand() % graph->vertices;
+    }
+
+    printf("Benchmarking LiveJournal SSSP (V2)\n");
+
+    // Sequential
+    double time_seq = benchmark_function(run_duan_mao_sequential, graph, pairs);
+    printf("Duan Mao V2: %.6f seconds per run\n", time_seq);
+
+    free(pairs);
+    graph_free(graph);
+    return 0;
+}
